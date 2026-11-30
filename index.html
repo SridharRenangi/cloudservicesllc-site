@@ -7,7 +7,7 @@
     <meta name="description" content="Cloud Services LLC — AWS serverless, DevOps automation, and DO-178B/C safety-critical engineering by Sridhar Renangi, based in Hillsboro, OR.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="assets/favicon.png" sizes="144x144" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
     <script src="js/main.js" defer></script>
 </head>
 <body class="dark">
@@ -32,36 +32,79 @@
             </div>
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="site-nav" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#skills">Tech Stack</a>
             <a href="projects.html">Projects</a>
             <a href="blog.html">Blog / Findings</a>
             <a href="contact.html" class="btn-primary">Contact</a>
-            <button id="modeToggle" aria-label="Toggle Dark Mode">
+            <button id="modeToggle" type="button" aria-label="Switch to light mode">
                 <span class="icon-sun">☀️</span>
                 <span class="icon-moon">🌙</span>
             </button>
         </nav>
-        <button class="mobile-menu-btn">☰</button>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
     </div>
 </header>
 
+<main>
 <section class="hero">
+    <div class="hero-frame">
     <div class="hero-content">
-        <h1>Enterprise Cloud Infrastructure & <br> Safety-Critical Engineering</h1>
-        <p>Specializing in AWS Serverless Development, DevOps Automation, and Safety-Critical Software Verification (DO-178B/C).</p>
+        <h1>Cloud infrastructure.<br><span>Safety-critical engineering.</span></h1>
+        <p>AWS serverless development, DevOps automation, and DO-178B/C software verification.</p>
         <div class="hero-btns">
-            <a href="projects.html" class="btn-primary">View Portfolio</a>
+            <a href="projects.html" class="btn-primary">View Projects</a>
             <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="cloud-stack">
+            <div class="stack-plane stack-base"></div>
+            <div class="stack-plane stack-layer stack-network"></div>
+            <div class="stack-plane stack-layer stack-data"></div>
+            <div class="stack-plane stack-layer stack-compute"><span class="stack-chip"></span></div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="section-header">
+        <h2>Professional Services</h2>
+    </div>
+    <div class="grid-3 services-grid">
+        <div class="service-card">
+            <h3>Cloud Engineering</h3>
+            <p>End-to-end serverless architectures using AWS Lambda, API Gateway, and Step Functions. Designing modular VPCs that mirror complex production environments.</p>
+        </div>
+        <div class="service-card">
+            <h3>DevOps &amp; IaC</h3>
+            <p>Infrastructure as Code provisioning with Terraform and CloudFormation. Building CI/CD pipelines (Jenkins, AWS CodePipeline) to accelerate release cycles.</p>
+        </div>
+        <div class="service-card">
+            <h3>Security &amp; Compliance</h3>
+            <p>Implementation of IAM least-privilege policies, Secrets Manager, and audit logging via CloudTrail to meet enterprise data privacy standards.</p>
+        </div>
+        <div class="service-card">
+            <h3>Critical Systems Testing</h3>
+            <p>Specialized verification for safety-critical software (DO-178B/C), including MC/DC analysis, Hardware-Software Integration (HSI), and fault injection testing.</p>
+        </div>
+        <div class="service-card">
+            <h3>Data Pipelines</h3>
+            <p>High-throughput telemetry ingestion using DynamoDB and Python (Boto3). Schema migration and RDS query optimization for sub-millisecond latency.</p>
+        </div>
+        <div class="service-card">
+            <h3>Observability</h3>
+            <p>Full-stack monitoring setups using CloudWatch, Grafana, and ELK Stack to detect errors in real-time and reduce incident response times.</p>
         </div>
     </div>
 </section>
 
 <section id="about" class="section">
     <div class="section-header">
-        <h2>About Myself</h2>
+        <h2>About Sridhar Renangi</h2>
     </div>
     <div class="card about-card">
         <p>
@@ -79,38 +122,6 @@
         <p>
             I hold a <strong>Master of Science in Information Technology</strong> from Arizona State University and a B.Tech in Electronics and Communication Engineering. I build infrastructure that is not just scalable — it is engineering-grade reliable.
         </p>
-    </div>
-</section>
-
-<section id="services" class="section">
-    <div class="section-header">
-        <h2>Professional Services</h2>
-    </div>
-    <div class="grid-3">
-        <div class="card service-card">
-            <h3>☁️ Cloud Engineering</h3>
-            <p>End-to-end serverless architectures using AWS Lambda, API Gateway, and Step Functions. Designing modular VPCs that mirror complex production environments.</p>
-        </div>
-        <div class="card service-card">
-            <h3>🚀 DevOps & IaC</h3>
-            <p>Infrastructure as Code provisioning with Terraform and CloudFormation. Building CI/CD pipelines (Jenkins, AWS CodePipeline) to accelerate release cycles.</p>
-        </div>
-        <div class="card service-card">
-            <h3>🛡️ Security & Compliance</h3>
-            <p>Implementation of IAM least-privilege policies, Secrets Manager, and audit logging via CloudTrail to meet enterprise data privacy standards.</p>
-        </div>
-        <div class="card service-card">
-            <h3>✈️ Critical Systems Testing</h3>
-            <p>Specialized verification for safety-critical software (DO-178B/C), including MC/DC analysis, Hardware-Software Integration (HSI), and fault injection testing.</p>
-        </div>
-        <div class="card service-card">
-            <h3>📊 Data Pipelines</h3>
-            <p>High-throughput telemetry ingestion using DynamoDB and Python (Boto3). Schema migration and RDS query optimization for sub-millisecond latency.</p>
-        </div>
-        <div class="card service-card">
-            <h3>🔍 Observability</h3>
-            <p>Full-stack monitoring setups using CloudWatch, Grafana, and ELK Stack to detect errors in real-time and reduce incident response times.</p>
-        </div>
     </div>
 </section>
 
@@ -137,6 +148,7 @@
         </div>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="footer-content">

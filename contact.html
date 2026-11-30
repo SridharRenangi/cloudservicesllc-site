@@ -7,47 +7,59 @@
     <meta name="description" content="Contact Cloud Services LLC for AWS consulting, DevOps implementation, or safety-critical engineering inquiries. Based in Hillsboro, OR — remote available.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="assets/favicon.png" sizes="144x144" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
     <script src="js/main.js" defer></script>
     <style>
+        .contact-body {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+            align-items: start;
+            gap: clamp(24px, 5vw, 64px);
+            padding-top: 0;
+        }
+
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+            margin-top: 0;
+            gap: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-item {
+            text-align: left;
+            border: 0;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            padding: 20px 0;
+        }
+
         .contact-form {
-            max-width: 620px;
-            margin: 50px auto 0;
-            display: flex;
-            flex-direction: column;
+            display: grid;
             gap: 16px;
+            padding: clamp(18px, 3.5vw, 36px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-bg);
+        }
+
+        .contact-form label {
+            font-weight: 700;
         }
 
         .contact-form input,
         .contact-form textarea {
+            display: block;
             width: 100%;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid rgba(0,0,0,0.2);
-            background: rgba(0,0,0,0.04);
+            margin-top: 6px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
             color: var(--text-primary);
-            font-family: var(--font-body);
-            font-size: 1rem;
-            outline: none;
-            transition: border 0.2s;
-            box-sizing: border-box;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: rgba(59, 130, 246, 0.7);
-        }
-
-        /* Dark mode overrides */
-        body.dark .contact-form input,
-        body.dark .contact-form textarea {
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.05);
-        }
-
-        body.dark .contact-form input:focus,
-        body.dark .contact-form textarea:focus {
-            border-color: rgba(99, 179, 237, 0.6);
+            font: inherit;
+            font-weight: 500;
         }
 
         .contact-form textarea {
@@ -56,30 +68,17 @@
         }
 
         .contact-form button {
-            padding: 14px;
-            background: var(--accent, #3b82f6);
-            color: #fff;
-            font-size: 1rem;
-            font-weight: 600;
+            justify-self: start;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
+            font-family: inherit;
             cursor: pointer;
-            transition: opacity 0.2s;
         }
 
-        .contact-form button:hover {
-            opacity: 0.85;
-        }
-
-        .contact-grid {
-            justify-content: center;
-        }
-
-        /* Center the last item when it wraps alone */
-        .contact-grid .contact-item:last-child:nth-child(3n+1) {
-            grid-column: 1 / -1;
-            max-width: 340px;
-            margin: 0 auto;
+        @media (max-width: 640px) {
+            .contact-body {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
     </style>
 </head>
@@ -105,32 +104,31 @@
             </div>
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="site-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="index.html#services">Services</a>
             <a href="index.html#skills">Tech Stack</a>
             <a href="projects.html">Projects</a>
             <a href="blog.html">Blog / Findings</a>
-            <a href="contact.html" class="btn-primary">Contact</a>
-            <button id="modeToggle">
+            <a href="contact.html" class="btn-primary" aria-current="page">Contact</a>
+            <button id="modeToggle" type="button" aria-label="Switch to light mode">
                 <span class="icon-sun">☀️</span>
                 <span class="icon-moon">🌙</span>
             </button>
         </nav>
-        <button class="mobile-menu-btn">☰</button>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
     </div>
 </header>
 
-<section class="section" style="margin-top: var(--header-height);">
-    <div style="text-align: center; max-width: 700px; margin: 0 auto 50px; padding-top: 80px;">
-        <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 20px;">Let's Start a Conversation</h1>
+<main>
+    <div class="section page-header">
+        <h1>Let's Start a Conversation</h1>
         <p style="font-size: 1.2rem;">Available for Cloud Consulting, Architecture Reviews, and Full-Scale DevOps Implementation.</p>
     </div>
 
-    <!-- Contact Info Cards -->
+    <section class="section contact-body" aria-label="Contact information and form">
     <div class="contact-grid">
         <div class="contact-item">
-            <span class="contact-icon">📧</span>
             <span class="contact-label">Business Inquiries</span>
             <a id="biz-email" href="#" class="contact-link"></a>
             <script>
@@ -144,12 +142,10 @@
             </script>
         </div>
         <div class="contact-item">
-            <span class="contact-icon">💼</span>
             <span class="contact-label">Connect on LinkedIn</span>
             <a href="https://linkedin.com/in/renangisridhar/" target="_blank" rel="noopener noreferrer" class="contact-link">Sridhar Renangi</a>
         </div>
         <div class="contact-item">
-            <span class="contact-icon">📍</span>
             <span class="contact-label">Location</span>
             <span class="contact-link" style="color: var(--text-primary); cursor: default;">
                 Hillsboro, Oregon<br>
@@ -164,14 +160,15 @@
         action="https://formspree.io/f/mlgwwbrn"
         method="POST"
     >
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <input type="text" name="subject" placeholder="Subject (e.g. AWS Architecture Review)">
-        <textarea name="message" placeholder="Tell me about your project or inquiry..." required></textarea>
-        <button type="submit">Send Message →</button>
+        <label>Name <input type="text" name="name" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Subject (optional) <input type="text" name="subject"></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button type="submit" class="btn-primary">Send Message</button>
     </form>
 
-</section>
+    </section>
+</main>
 
 <footer class="footer">
     <div class="footer-content">

@@ -7,7 +7,7 @@
     <meta name="description" content="Explore cloud infrastructure and safety-critical engineering projects by Sridhar Renangi — AWS, Terraform, and DO-178B/C case studies.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="assets/favicon.png" sizes="144x144" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
     <script src="js/main.js" defer></script>
 </head>
 <body class="dark">
@@ -32,30 +32,29 @@
             </div>
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="site-nav" aria-label="Main navigation">
             <a href="index.html#about">About</a>
             <a href="index.html#services">Services</a>
             <a href="index.html#skills">Tech Stack</a>
-            <a href="projects.html" style="color: var(--accent-color);">Projects</a>
+            <a href="projects.html" aria-current="page">Projects</a>
             <a href="blog.html">Blog / Findings</a>
             <a href="contact.html" class="btn-primary">Contact</a>
-            <button id="modeToggle" aria-label="Toggle Dark Mode">
+            <button id="modeToggle" type="button" aria-label="Switch to light mode">
                 <span class="icon-sun">☀️</span>
                 <span class="icon-moon">🌙</span>
             </button>
         </nav>
-        <button class="mobile-menu-btn">☰</button>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
     </div>
 </header>
 
-<section class="section page-header" style="margin-top: var(--header-height);">
-    <div style="text-align: center; margin-top: 80px;">
+<main>
+<div class="section page-header">
         <h1>Project Portfolio</h1>
         <p>A selection of work in Cloud Architecture, Automation, and Avionics.</p>
-    </div>
-</section>
+</div>
 
-<section class="section">
+<section class="section project-list" aria-label="Projects">
     <div class="grid-2">
         <div class="card project-card">
             <div class="project-tag">Cloud Infrastructure</div>
@@ -101,6 +100,7 @@
         </div>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="footer-content">

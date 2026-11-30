@@ -6,14 +6,14 @@
     <title>Finding | Cloud Services LLC</title>
     <link rel="icon" href="assets/favicon.png" sizes="144x144" type="image/png">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
     <style>
         /* ── Layout ── */
         .post-layout {
             display: grid;
-            grid-template-columns: 240px 1fr;
+            grid-template-columns: 240px minmax(0, 1fr);
             gap: 40px;
             align-items: start;
             max-width: 1100px;
@@ -169,9 +169,11 @@
         .back-link:hover { opacity: 1; }
 
         @media (max-width: 900px) {
-            .post-layout { grid-template-columns: 1fr; }
+            .post-layout { grid-template-columns: minmax(0, 1fr); }
             .toc-container { display: none; }
         }
+        #content { overflow-wrap: anywhere; }
+        #content img { max-width: 100%; height: auto; }
     </style>
 </head>
 <body class="dark">
@@ -195,19 +197,19 @@
                 <span class="logo-subtitle">LLC</span>
             </div>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" id="site-nav" aria-label="Main navigation">
             <a href="index.html#about">About</a>
             <a href="index.html#services">Services</a>
             <a href="index.html#skills">Tech Stack</a>
             <a href="projects.html">Projects</a>
             <a href="blog.html">Blog / Findings</a>
             <a href="contact.html" class="btn-primary">Contact</a>
-            <button id="modeToggle" aria-label="Toggle Dark Mode">
+            <button id="modeToggle" type="button" aria-label="Switch to light mode">
                 <span class="icon-sun">☀️</span>
                 <span class="icon-moon">🌙</span>
             </button>
         </nav>
-        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
     </div>
 </header>
 
